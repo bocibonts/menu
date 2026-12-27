@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Menu - Boci Bonts Wonosobo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#B5122A',
+            'brand-dark': '#70111C',
+            gold: '#DDB95A',
+            cream: '#F8F5EF',
+            ink: '#25211F'
+          },
+          fontFamily: {
+            display: ['"DM Serif Display"', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .menu-item { content-visibility: auto; contain-intrinsic-size: 72px; }
+  </style>
+</head>
+<body class="bg-cream font-sans text-ink antialiased">
+  <header class="relative isolate overflow-hidden bg-gradient-to-br from-brand-dark via-brand to-[#E0444D] text-white">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-3/5 overflow-hidden">
+      <div class="absolute -right-10 -top-20 h-56 w-56 rounded-full bg-gold/25"></div>
+      <div class="absolute right-16 top-8 h-36 w-36 rotate-45 rounded-[2.5rem] bg-[#F4D89A]/22"></div>
+      <div class="absolute right-5 top-16 h-32 w-32 rounded-full bg-brand-dark/45"></div>
+      <div class="absolute -bottom-16 right-20 h-44 w-36 -rotate-[20deg] rounded-[3rem] bg-[#F0655C]/35"></div>
+      <div class="absolute bottom-3 right-2 h-12 w-12 rounded-2xl bg-[#FFF2D6]/20"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 pb-5 pt-7">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="images/boci_bonts_logo.webp" alt="Logo Boci Bonts, cabai bertopi koki" class="h-24 w-20 shrink-0 rounded-2xl bg-[#FFF9EB] object-contain p-1">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Menu digital</p>
+            <h1 class="mt-1 font-display text-2xl leading-tight sm:text-3xl">Kedai Boci</h1>
+            <p class="mt-1 text-sm text-white/75">Wonosobo</p>
+          </div>
+        </div>
+        <a href="https://maps.app.goo.gl/uhLsG8pSAuX6XZTH6" target="_blank" rel="noopener noreferrer"
+           class="mt-1 shrink-0 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-bold backdrop-blur">
+          Lokasi
+        </a>
+      </div>
+
+      <div class="mt-5 grid grid-cols-[1fr_auto] items-center gap-3 rounded-2xl border border-white/15 bg-brand-dark/45 p-3">
+        <div>
+          <p class="text-[11px] text-white/60">Free WiFi</p>
+          <p class="mt-0.5 text-sm font-bold">Boci-Bonts-45</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="wifiPass" class="text-xs text-gold">Kuahnyanagih</span>
+          <button type="button" onclick="copyWifi()" class="rounded-lg bg-gold px-3 py-2 text-xs font-bold text-brand-dark">
+            Salin
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl space-y-10 px-4 py-7 pb-28">
+    <section id="boci">
+      <div class="mb-3 flex items-end justify-between">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand">Menu utama</p>
+          <h2 class="mt-0.5 font-display text-3xl">Menu Boci</h2>
+        </div>
+        <span class="text-xs font-medium text-stone-400">5 pilihan</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <article data-add-order="boci-special" role="button" tabindex="0" aria-label="Tambahkan Boci Special ke simulasi" class="cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/30">
+          <img src="images/boci-special.jpeg" alt="Boci Special" class="aspect-square w-full object-cover">
+          <div class="p-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm font-bold leading-tight">Boci Special</h3>
+              <span class="shrink-0 rounded-md bg-brand px-2 py-1 text-xs font-bold text-white">17,5k</span>
+            </div>
+            <p class="mt-1.5 text-[11px] leading-relaxed text-stone-500">Porsi komplit dengan isian spesial pilihan.</p>
+            <span class="mt-2 inline-flex rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</span>
+          </div>
+        </article>
+
+        <article data-add-order="boci-ceker" role="button" tabindex="0" aria-label="Tambahkan Baso Aci Ceker ke simulasi" class="cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/30">
+          <img src="images/boci-ceker.jpeg" alt="Baso Aci Ceker" class="aspect-square w-full object-cover">
+          <div class="p-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm font-bold leading-tight">Baso Aci Ceker</h3>
+              <span class="shrink-0 rounded-md bg-brand px-2 py-1 text-xs font-bold text-white">15k</span>
+            </div>
+            <p class="mt-1.5 text-[11px] leading-relaxed text-stone-500">Baso aci kenyal dengan ceker empuk berbumbu.</p>
+            <span class="mt-2 inline-flex rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</span>
+          </div>
+        </article>
+
+        <article data-add-order="boci-balungan" role="button" tabindex="0" aria-label="Tambahkan Baso Aci Balungan ke simulasi" class="col-span-2 flex cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/30">
+          <img src="images/boci-balungan.jpeg" alt="Baso Aci Balungan" class="aspect-square w-32 shrink-0 object-cover sm:w-40">
+          <div class="flex flex-1 items-center p-3">
+            <div class="w-full">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-bold leading-tight">Baso Aci Balungan</h3>
+                <span class="shrink-0 rounded-md bg-brand px-2 py-1 text-xs font-bold text-white">15k</span>
+              </div>
+              <p class="mt-1.5 text-[11px] leading-relaxed text-stone-500">Kuah gurih berkaldu dengan balungan sapi/ayam empuk.</p>
+              <span class="mt-2 inline-flex rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-3 overflow-hidden rounded-2xl border border-stone-200 bg-white">
+        <div class="menu-item flex items-center justify-between gap-3 px-4 py-3">
+          <div>
+            <h3 class="text-sm font-bold">Baso Aci Original</h3>
+            <p class="mt-0.5 text-xs text-stone-500">Porsi reguler klasik dengan kuah gurih pedas.</p>
+          </div>
+          <div class="flex shrink-0 flex-col items-end gap-1"><span class="text-base font-bold text-brand">12k</span><button type="button" data-add-order="boci-original" aria-label="Tambahkan Baso Aci Original ke simulasi" class="rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</button></div>
+        </div>
+        <div class="menu-item flex items-center justify-between gap-3 border-t border-stone-100 px-4 py-3">
+          <div>
+            <h3 class="text-sm font-bold">Baso Aci Ori Kecil</h3>
+            <p class="mt-0.5 text-xs text-stone-500">Porsi pas untuk ngemil santai.</p>
+          </div>
+          <div class="flex shrink-0 flex-col items-end gap-1"><span class="text-base font-bold text-brand">8,5k</span><button type="button" data-add-order="boci-kecil" aria-label="Tambahkan Baso Aci Ori Kecil ke simulasi" class="rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mie">
+      <div class="mb-3 flex items-end justify-between">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand">Best seller</p>
+          <h2 class="mt-0.5 font-display text-3xl">Mie &amp; Wonton</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <article data-add-order="wonton-chili-oil" role="button" tabindex="0" aria-label="Tambahkan Wonton Chili Oil ke simulasi" class="relative cursor-pointer overflow-hidden rounded-2xl border border-gold/60 bg-white transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/30">
+          <img src="images/wonton-chili-oil.jpeg" alt="Wonton Chili Oil" class="aspect-square w-full object-cover">
+          <span class="absolute left-2 top-2 rounded-full bg-gold px-2 py-1 text-[9px] font-bold uppercase text-brand-dark">Best seller</span>
+          <div class="p-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm font-bold leading-tight">Wonton Chili Oil</h3>
+              <span class="shrink-0 rounded-md bg-brand px-2 py-1 text-xs font-bold text-white">11k</span>
+            </div>
+            <p class="mt-1.5 text-[11px] leading-relaxed text-stone-500">Pangsit lembut disiram chili oil aromatik khas Boci Bonts.</p>
+            <span class="mt-2 inline-flex rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</span>
+          </div>
+        </article>
+
+        <article data-add-order="mie-telur" role="button" tabindex="0" aria-label="Tambahkan Mie Set Wonton + Telur ke simulasi" class="cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/30">
+          <img src="images/mie-set-wonton.jpeg" alt="Mie Set Wonton + Telur" class="aspect-square w-full object-cover">
+          <div class="p-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm font-bold leading-tight">Mie Set Wonton + Telur</h3>
+              <span class="shrink-0 rounded-md bg-brand px-2 py-1 text-xs font-bold text-white">14k</span>
+            </div>
+            <p class="mt-1.5 text-[11px] leading-relaxed text-stone-500">Mie kenyal gurih lengkap dengan wonton dan telur.</p>
+            <span class="mt-2 inline-flex rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-3 overflow-hidden rounded-2xl border border-stone-200 bg-white">
+        <div class="menu-item flex items-center justify-between px-4 py-3">
+          <span class="text-sm font-bold">Mie Set Wonton + Ceker</span>
+          <div class="flex items-center gap-2"><span class="text-base font-bold text-brand">16k</span><button type="button" data-add-order="mie-ceker" aria-label="Tambahkan Mie Set Wonton + Ceker ke simulasi" class="rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</button></div>
+        </div>
+        <div class="menu-item flex items-center justify-between border-t border-stone-100 px-4 py-3">
+          <span class="text-sm font-bold">Mie Set Wonton + Balungan</span>
+          <div class="flex items-center gap-2"><span class="text-base font-bold text-brand">16k</span><button type="button" data-add-order="mie-balungan" aria-label="Tambahkan Mie Set Wonton + Balungan ke simulasi" class="rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="camilan">
+      <div class="mb-3">
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand">Side dish</p>
+        <h2 class="mt-0.5 font-display text-3xl">Camilan</h2>
+      </div>
+      <article data-add-order="kentang" role="button" tabindex="0" aria-label="Tambahkan Kentang Crispy ke simulasi" class="flex cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/30">
+        <img src="images/kentang-crispy.jpeg" alt="Kentang Crispy" class="w-32 shrink-0 object-cover sm:w-44">
+        <div class="flex flex-1 items-center p-4">
+          <div class="w-full">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-sm font-bold">Kentang Crispy</h3>
+              <span class="shrink-0 text-base font-bold text-brand">8k</span>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-500">Kentang goreng renyah disajikan hangat dengan saus pedas.</p>
+            <span class="mt-2 inline-flex rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="level">
+      <div class="rounded-3xl bg-brand-dark p-5 text-white">
+        <div class="mb-4 flex items-end justify-between">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">Tingkat kepedasan</p>
+            <h2 class="mt-0.5 font-display text-3xl">Level Cabai</h2>
+          </div>
+          <span class="rounded-full border border-gold/40 px-2 py-1 text-[10px] font-bold text-gold">1 - 21</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="flex justify-between rounded-xl bg-white/10 px-3 py-2.5 text-xs"><span>Level 1 - 3</span><b class="text-gold">+1k</b></div>
+          <div class="flex justify-between rounded-xl bg-white/10 px-3 py-2.5 text-xs"><span>Level 4 - 6</span><b class="text-gold">+2k</b></div>
+          <div class="flex justify-between rounded-xl bg-white/10 px-3 py-2.5 text-xs"><span>Level 7 - 9</span><b class="text-gold">+3k</b></div>
+          <div class="flex justify-between rounded-xl bg-white/10 px-3 py-2.5 text-xs"><span>Level 10 - 12</span><b class="text-gold">+4k</b></div>
+          <div class="flex justify-between rounded-xl bg-white/10 px-3 py-2.5 text-xs"><span>Level 13 - 15</span><b class="text-gold">+5k</b></div>
+          <div class="flex justify-between rounded-xl bg-white/10 px-3 py-2.5 text-xs"><span>Level 16 - 18</span><b class="text-gold">+6k</b></div>
+          <div class="col-span-2 flex justify-between rounded-xl border border-gold/40 bg-gold/15 px-3 py-2.5 text-xs">
+            <span class="font-bold">Level 19 - 21 (Ekstra Pedas)</span><b class="text-gold">+7k</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="minuman">
+      <div class="mb-3">
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand">Fresh &amp; warm</p>
+        <h2 class="mt-0.5 font-display text-3xl">Minuman</h2>
+      </div>
+
+      <div class="space-y-5">
+        <div>
+          <h3 class="mb-2 flex items-center gap-2 text-sm font-bold"><span class="rounded-full bg-amber-100 px-2.5 py-1 text-amber-900">Hot</span><span class="text-xs font-medium text-stone-500">Minuman hangat</span></h3>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <article data-add-order="teh-hangat" role="button" tabindex="0" aria-label="Tambahkan Teh Hangat ke simulasi" class="cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <img src="images/tehhot.jpeg" alt="Teh Hangat" loading="lazy" class="aspect-[4/3] w-full object-cover">
+              <div class="p-3"><div class="flex items-center justify-between gap-2"><h4 class="text-sm font-bold">Teh Hangat</h4><b class="shrink-0 text-sm text-brand">3k</b></div><span class="mt-2 inline-flex rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</span></div>
+            </article>
+            <article data-add-order="teh-tarik" role="button" tabindex="0" aria-label="Tambahkan Teh Tarik ke simulasi" class="cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <img src="images/tehtarikhot.jpeg" alt="Teh Tarik hangat" loading="lazy" class="aspect-[4/3] w-full object-cover">
+              <div class="p-3"><div class="flex items-center justify-between gap-2"><h4 class="text-sm font-bold">Teh Tarik</h4><b class="shrink-0 text-sm text-brand">5k</b></div><span class="mt-2 inline-flex rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</span></div>
+            </article>
+            <article data-add-order="cappuccino" role="button" tabindex="0" aria-label="Tambahkan Cappuccino ke simulasi" class="cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <img src="images/capucinohot.jpeg" alt="Cappuccino hangat" loading="lazy" class="aspect-[4/3] w-full object-cover">
+              <div class="p-3"><div class="flex items-center justify-between gap-2"><h4 class="text-sm font-bold">Cappuccino</h4><b class="shrink-0 text-sm text-brand">5k</b></div><span class="mt-2 inline-flex rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</span></div>
+            </article>
+          </div>
+          <div class="mt-2 overflow-hidden rounded-xl border border-stone-200 bg-white">
+            <div class="menu-item flex items-center justify-between gap-2 px-3 py-2.5 text-xs"><span>Nutrisari Jeruk</span><div class="flex items-center gap-2"><b class="text-brand">3k</b><button type="button" data-add-order="nutrisari" aria-label="Tambahkan Nutrisari Jeruk ke simulasi" class="rounded-full bg-cream px-2 py-1 text-[10px] font-bold text-brand">+ Tambah</button></div></div>
+            <div class="menu-item flex items-center justify-between gap-2 border-t border-stone-100 px-3 py-2.5 text-xs"><span>Lemon Tea</span><div class="flex items-center gap-2"><b class="text-brand">3k</b><button type="button" data-add-order="lemon-tea" aria-label="Tambahkan Lemon Tea ke simulasi" class="rounded-full bg-cream px-2 py-1 text-[10px] font-bold text-brand">+ Tambah</button></div></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="mb-2 flex items-center gap-2 text-sm font-bold"><span class="rounded-full bg-sky-100 px-2.5 py-1 text-sky-900">Cold</span><span class="text-xs font-medium text-stone-500">Minuman dingin</span></h3>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <article data-add-order="es-jeruk" role="button" tabindex="0" aria-label="Tambahkan Es Jeruk Nipis ke simulasi" class="cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <img src="images/esjeruknipis.jpeg" alt="Es Jeruk Nipis" loading="lazy" class="aspect-[4/3] w-full object-cover">
+              <div class="p-3"><div class="flex items-center justify-between gap-2"><h4 class="text-sm font-bold">Es Jeruk Nipis</h4><b class="shrink-0 text-sm text-brand">4k</b></div><span class="mt-2 inline-flex rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</span></div>
+            </article>
+            <article data-add-order="es-teh" role="button" tabindex="0" aria-label="Tambahkan Es Teh ke simulasi" class="cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <img src="images/esteh.jpeg" alt="Es Teh" loading="lazy" class="aspect-[4/3] w-full object-cover">
+              <div class="p-3"><div class="flex items-center justify-between gap-2"><h4 class="text-sm font-bold">Es Teh</h4><b class="shrink-0 text-sm text-brand">4k</b></div><span class="mt-2 inline-flex rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</span></div>
+            </article>
+            <article data-add-order="es-teh-tarik" role="button" tabindex="0" aria-label="Tambahkan Teh Tarik Dingin ke simulasi" class="cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <img src="images/estehtarik.jpeg" alt="Teh Tarik dingin" loading="lazy" class="aspect-[4/3] w-full object-cover">
+              <div class="p-3"><div class="flex items-center justify-between gap-2"><h4 class="text-sm font-bold">Teh Tarik Dingin</h4><b class="shrink-0 text-sm text-brand">6k</b></div><span class="mt-2 inline-flex rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</span></div>
+            </article>
+            <article data-add-order="cappuccino-dingin" role="button" tabindex="0" aria-label="Tambahkan Cappuccino Dingin ke simulasi" class="cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <img src="images/escapucino.jpeg" alt="Cappuccino dingin" loading="lazy" class="aspect-[4/3] w-full object-cover">
+              <div class="p-3"><div class="flex items-center justify-between gap-2"><h4 class="text-sm font-bold">Cappuccino Dingin</h4><b class="shrink-0 text-sm text-brand">6k</b></div><span class="mt-2 inline-flex rounded-full bg-cream px-2.5 py-1 text-[10px] font-bold text-brand">+ Tambah</span></div>
+            </article>
+          </div>
+          <div class="mt-2 overflow-hidden rounded-xl border border-stone-200 bg-white">
+            <div class="menu-item flex items-center justify-between gap-2 px-3 py-2.5 text-xs"><span>Nutrisari Jeruk Dingin</span><div class="flex items-center gap-2"><b class="text-brand">4k</b><button type="button" data-add-order="nutrisari-dingin" aria-label="Tambahkan Nutrisari Jeruk Dingin ke simulasi" class="rounded-full bg-cream px-2 py-1 text-[10px] font-bold text-brand">+ Tambah</button></div></div>
+            <div class="menu-item flex items-center justify-between gap-2 border-t border-stone-100 px-3 py-2.5 text-xs"><span>Lemon Tea Dingin</span><div class="flex items-center gap-2"><b class="text-brand">4k</b><button type="button" data-add-order="lemon-tea-dingin" aria-label="Tambahkan Lemon Tea Dingin ke simulasi" class="rounded-full bg-cream px-2 py-1 text-[10px] font-bold text-brand">+ Tambah</button></div></div>
+            <div class="menu-item flex items-center justify-between gap-2 border-t border-stone-100 px-3 py-2.5 text-xs"><span>Air Es</span><div class="flex items-center gap-2"><b class="text-brand">1k</b><button type="button" data-add-order="air-es" aria-label="Tambahkan Air Es ke simulasi" class="rounded-full bg-cream px-2 py-1 text-[10px] font-bold text-brand">+ Tambah</button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kalkulator">
+      <h2 class="mb-3 font-display text-3xl">Rincian Pesanan</h2>
+
+      <div class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5">
+        <div class="mb-3 flex items-center justify-between gap-3">
+          <p class="text-xs text-stone-500">Setiap menu masuk sebagai porsi sendiri. Atur jumlah, level pedas, dan topping di bawah hidangannya.</p>
+          <button id="clearOrder" type="button" class="shrink-0 text-xs font-semibold text-stone-500 underline decoration-stone-300 underline-offset-2 hover:text-brand">Kosongkan</button>
+        </div>
+        <div id="orderLines" class="space-y-3" aria-live="polite">
+          <p id="emptyOrder" class="rounded-xl bg-cream px-3 py-4 text-center text-xs text-stone-500">Belum ada menu ditambahkan.</p>
+        </div>
+        <div class="mt-4 flex items-center justify-between border-t border-stone-100 pt-4">
+          <span class="text-sm font-semibold">Perkiraan total</span>
+          <output id="orderTotal" class="text-xl font-bold text-brand" aria-live="polite">Rp0</output>
+        </div>
+        <p class="mt-4 rounded-xl bg-brand/5 px-3 py-3 text-xs leading-relaxed text-stone-600">Saat siap memesan, tunjukkan rincian ini kepada kasir. Topping tercantum di bawah hidangan yang dipilih, jadi kasir mudah mencatat pesanan dengan benar.</p>
+      </div>
+    </section>
+
+    <section class="rounded-3xl border border-stone-200 bg-white p-5 text-center">
+      <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand">Terima kasih sudah mampir</p>
+      <h2 class="mt-1 font-display text-2xl">Ceritakan Pengalamanmu</h2>
+      <p class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-stone-500">Menikmati hidangan di Boci Bonts? Ceritakan menu favoritmu di Google Maps. Ulasanmu membantu kami terus berkembang dan membantu pengunjung lain menemukan tempat makan yang mereka suka.</p>
+      <div class="mt-4 flex flex-wrap justify-center gap-2">
+        <a href="https://maps.app.goo.gl/uhLsG8pSAuX6XZTH6" target="_blank" rel="noopener noreferrer" class="rounded-full bg-brand px-4 py-2.5 text-xs font-bold text-white">Tulis ulasan di Google Maps</a>
+        <a href="https://www.instagram.com/boci_bonts/" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-300 px-4 py-2.5 text-xs font-bold">Instagram @boci_bonts</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-10 bg-ink text-white/80">
+    <div class="mx-auto max-w-3xl px-5 py-7 text-center">
+      <h2 class="font-display text-xl text-white">Boci Bonts - Wonosobo</h2>
+      <p class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-white/60"><b class="text-gold">Outlet:</b> Boci Bonts Argopeni, Jl. Argopeni Km. 2,5, Serang, Kejajar / Kalianget, Wonosobo</p>
+      <div class="mt-4 flex flex-wrap justify-center gap-2 text-[11px]">
+        <a href="https://www.instagram.com/boci_bonts/" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white/10 px-3 py-1.5">IG: @boci_bonts</a>
+        <span class="rounded-full bg-white/10 px-3 py-1.5">FB: Boci Bonts</span>
+        <span class="rounded-full bg-white/10 px-3 py-1.5">WA: 081326285191</span>
+      </div>
+      <p class="mt-5 text-[10px] text-white/35">&copy; 2026 Kedai Boci Wonosobo (Boci Bonts)</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-xs font-bold text-white opacity-0 transition-opacity">
+    Sandi WiFi disalin
+  </div>
+
+  <div id="orderDock" class="fixed inset-x-0 bottom-0 z-40 hidden border-t border-stone-200 bg-white/95 p-3 shadow-[0_-8px_24px_-16px_rgba(37,33,31,0.5)] backdrop-blur">
+    <div class="mx-auto flex max-w-3xl items-center justify-between gap-3">
+      <div aria-live="polite">
+        <p class="text-[10px] font-semibold text-stone-500"><span id="orderDockCount">0</span> item di simulasi</p>
+        <p id="orderDockTotal" class="text-base font-bold text-brand">Rp0</p>
+      </div>
+      <button id="openOrderReceipt" type="button" class="rounded-xl bg-brand px-4 py-3 text-xs font-bold text-white transition hover:bg-brand-dark">
+        Cek pesanan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <dialog id="orderReceiptDialog" aria-labelledby="receiptTitle" class="m-auto max-h-[85vh] w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-3xl p-0 text-ink shadow-2xl backdrop:bg-ink/60">
+    <div class="flex items-center justify-between bg-brand px-5 py-4 text-white">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-gold">Boci Bonts</p>
+        <h2 id="receiptTitle" class="mt-0.5 font-display text-2xl">Rincian Pesanan</h2>
+      </div>
+      <button id="closeOrderReceipt" type="button" aria-label="Tutup rincian pesanan" class="h-9 w-9 rounded-full bg-white/10 text-lg font-bold text-white hover:bg-white/20">×</button>
+    </div>
+    <div id="orderReceipt" class="max-h-[55vh] space-y-3 overflow-y-auto p-4 sm:p-5"></div>
+    <div class="border-t border-stone-200 bg-white px-4 py-4 sm:px-5">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-semibold">Perkiraan total</span>
+        <output id="receiptTotal" class="text-xl font-bold text-brand">Rp0</output>
+      </div>
+      <p class="mt-2 text-center text-xs text-stone-500">Tunjukkan rincian ini kepada kasir saat memesan.</p>
+    </div>
+  </dialog>
+
+  <script>
+    const orderMenu = [
+      { id: 'boci-special', name: 'Boci Special', category: 'Menu Boci', price: 17500, spicy: true },
+      { id: 'boci-ceker', name: 'Baso Aci Ceker', category: 'Menu Boci', price: 15000, spicy: true },
+      { id: 'boci-balungan', name: 'Baso Aci Balungan', category: 'Menu Boci', price: 15000, spicy: true },
+      { id: 'boci-original', name: 'Baso Aci Original', category: 'Menu Boci', price: 12000, spicy: true },
+      { id: 'boci-kecil', name: 'Baso Aci Ori Kecil', category: 'Menu Boci', price: 8500, spicy: true },
+      { id: 'wonton-chili-oil', name: 'Wonton Chili Oil', category: 'Mie & Wonton', price: 11000, spicy: true },
+      { id: 'mie-telur', name: 'Mie Set Wonton + Telur', category: 'Mie & Wonton', price: 14000, spicy: true },
+      { id: 'mie-ceker', name: 'Mie Set Wonton + Ceker', category: 'Mie & Wonton', price: 16000, spicy: true },
+      { id: 'mie-balungan', name: 'Mie Set Wonton + Balungan', category: 'Mie & Wonton', price: 16000, spicy: true },
+      { id: 'kentang', name: 'Kentang Crispy', category: 'Camilan', price: 8000 },
+      { id: 'topping-ceker', name: 'Topping Ceker (3 pcs)', category: 'Add Topping', price: 7000 },
+      { id: 'topping-balungan', name: 'Topping Balungan (3 pcs)', category: 'Add Topping', price: 7000 },
+      { id: 'topping-telur', name: 'Topping Telur (1 pcs)', category: 'Add Topping', price: 3500 },
+      { id: 'topping-cuanki', name: 'Topping Cuanki (3 pcs)', category: 'Add Topping', price: 3000 },
+      { id: 'topping-aci', name: 'Topping Aci (7 pcs)', category: 'Add Topping', price: 3000 },
+      { id: 'topping-somay-mini', name: 'Topping Somay Mini (7 pcs)', category: 'Add Topping', price: 2500 },
+      { id: 'topping-tahu', name: 'Topping Tahu Basah (3 pcs)', category: 'Add Topping', price: 2500 },
+      { id: 'topping-somay', name: 'Topping Somay Basah (3 pcs)', category: 'Add Topping', price: 2500 },
+      { id: 'topping-cikur', name: 'Topping Cikur (1 sloki)', category: 'Add Topping', price: 2500 },
+      { id: 'teh-hangat', name: 'Teh Hangat', category: 'Minuman Hot', price: 3000 },
+      { id: 'teh-tarik', name: 'Teh Tarik', category: 'Minuman Hot', price: 5000 },
+      { id: 'nutrisari', name: 'Nutrisari Jeruk', category: 'Minuman Hot', price: 3000 },
+      { id: 'lemon-tea', name: 'Lemon Tea', category: 'Minuman Hot', price: 3000 },
+      { id: 'cappuccino', name: 'Cappuccino', category: 'Minuman Hot', price: 5000 },
+      { id: 'es-jeruk', name: 'Es Jeruk Nipis', category: 'Minuman Cold', price: 4000 },
+      { id: 'es-teh', name: 'Es Teh', category: 'Minuman Cold', price: 4000 },
+      { id: 'es-teh-tarik', name: 'Teh Tarik Dingin', category: 'Minuman Cold', price: 6000 },
+      { id: 'nutrisari-dingin', name: 'Nutrisari Jeruk Dingin', category: 'Minuman Cold', price: 4000 },
+      { id: 'lemon-tea-dingin', name: 'Lemon Tea Dingin', category: 'Minuman Cold', price: 4000 },
+      { id: 'cappuccino-dingin', name: 'Cappuccino Dingin', category: 'Minuman Cold', price: 6000 },
+      { id: 'air-es', name: 'Air Es', category: 'Minuman Cold', price: 1000 }
+    ];
+    function getSpiceSurcharge(level) {
+      return level === 0 ? 0 : Math.ceil(level / 3) * 1000;
+    }
+
+    const orderCart = [];
+    let nextOrderId = 1;
+    const orderLines = document.getElementById('orderLines');
+    const orderTotal = document.getElementById('orderTotal');
+    const orderDock = document.getElementById('orderDock');
+    const orderDockCount = document.getElementById('orderDockCount');
+    const orderDockTotal = document.getElementById('orderDockTotal');
+    const orderReceipt = document.getElementById('orderReceipt');
+    const receiptTotal = document.getElementById('receiptTotal');
+    const orderReceiptDialog = document.getElementById('orderReceiptDialog');
+    const currencyFormat = new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      maximumFractionDigits: 0
+    });
+
+    function makeQuantityControls(quantity, label, onDecrease, onIncrease) {
+      const controls = document.createElement('div');
+      controls.className = 'flex items-center gap-2';
+      const decrease = document.createElement('button');
+      decrease.type = 'button';
+      decrease.className = 'h-8 w-8 rounded-lg border border-stone-200 font-bold text-brand hover:bg-cream';
+      decrease.textContent = '-';
+      decrease.setAttribute('aria-label', `Kurangi ${label}`);
+      decrease.addEventListener('click', onDecrease);
+      const amount = document.createElement('span');
+      amount.className = 'min-w-6 text-center text-xs font-bold';
+      amount.textContent = String(quantity);
+      const increase = document.createElement('button');
+      increase.type = 'button';
+      increase.className = 'h-8 w-8 rounded-lg border border-stone-200 font-bold text-brand hover:bg-cream';
+      increase.textContent = '+';
+      increase.setAttribute('aria-label', `Tambah ${label}`);
+      increase.addEventListener('click', onIncrease);
+      controls.append(decrease, amount, increase);
+      return controls;
+    }
+
+    function renderOrderReceipt() {
+      orderReceipt.replaceChildren();
+      let total = 0;
+
+      orderCart.forEach((dish, index) => {
+        const dishTotal = (dish.item.price + getSpiceSurcharge(dish.spiceLevel)) * dish.quantity;
+        const toppingsTotal = dish.toppings.reduce((sum, topping) => sum + topping.item.price * topping.quantity, 0);
+        const lineTotal = dishTotal + toppingsTotal;
+        total += lineTotal;
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-stone-200 p-3';
+        const header = document.createElement('div');
+        header.className = 'flex items-start justify-between gap-3';
+        const dishName = document.createElement('div');
+        const portion = document.createElement('p');
+        portion.className = 'inline-flex rounded-full bg-stone-100 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-stone-500';
+        portion.textContent = `Porsi ${index + 1}`;
+        const title = document.createElement('p');
+        title.className = 'mt-0.5 text-sm font-bold';
+        title.textContent = dish.quantity > 1
+          ? `${dish.item.name} × ${dish.quantity}`
+          : dish.item.name;
+        dishName.append(portion, title);
+        const price = document.createElement('span');
+        price.className = 'shrink-0 text-sm font-bold text-brand';
+        price.textContent = currencyFormat.format(dishTotal);
+        header.append(dishName, price);
+        card.appendChild(header);
+
+        if (dish.item.spicy) {
+          const levelRow = document.createElement('div');
+          levelRow.className = 'mt-2 flex items-center justify-between gap-3';
+          const level = document.createElement('span');
+          level.className = 'inline-flex shrink-0 rounded-full bg-brand px-2.5 py-1 text-[11px] font-bold text-white';
+          level.textContent = `Level ${dish.spiceLevel}`;
+          const levelPrice = document.createElement('span');
+          levelPrice.className = 'shrink-0 text-[11px] font-bold text-brand';
+          levelPrice.textContent = currencyFormat.format(getSpiceSurcharge(dish.spiceLevel) * dish.quantity);
+          levelRow.append(level, levelPrice);
+          card.appendChild(levelRow);
+        }
+
+        if (dish.toppings.length > 0) {
+          const toppings = document.createElement('div');
+          toppings.className = 'mt-3 space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3';
+          const toppingsTitle = document.createElement('p');
+          toppingsTitle.className = 'text-[10px] font-bold uppercase tracking-wide text-amber-900';
+          toppingsTitle.textContent = 'Topping';
+          toppings.appendChild(toppingsTitle);
+          dish.toppings.forEach((topping) => {
+            const row = document.createElement('div');
+            row.className = 'grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 rounded-lg bg-white/80 px-2.5 py-2 text-xs';
+            const name = document.createElement('span');
+            name.className = 'min-w-0 break-words font-semibold leading-snug text-stone-700';
+            const toppingName = topping.item.name.replace('Topping ', '').replace(/\s*\([^)]*\)$/, '');
+            name.textContent = `${toppingName}${topping.quantity > 1 ? ` × ${topping.quantity}` : ''}`;
+            const toppingPrice = document.createElement('span');
+            toppingPrice.className = 'shrink-0 whitespace-nowrap font-bold text-brand';
+            toppingPrice.textContent = currencyFormat.format(topping.item.price * topping.quantity);
+            row.append(name, toppingPrice);
+            toppings.appendChild(row);
+          });
+          card.appendChild(toppings);
+        }
+
+        const subtotal = document.createElement('p');
+        subtotal.className = 'mt-2 border-t border-stone-100 pt-2 text-right text-[11px] font-semibold text-stone-500';
+        subtotal.textContent = `Subtotal porsi: ${currencyFormat.format(lineTotal)}`;
+        card.appendChild(subtotal);
+        orderReceipt.appendChild(card);
+      });
+
+      if (orderCart.length === 0) {
+        const emptyMessage = document.createElement('p');
+        emptyMessage.className = 'py-8 text-center text-sm text-stone-500';
+        emptyMessage.textContent = 'Belum ada menu ditambahkan.';
+        orderReceipt.appendChild(emptyMessage);
+      }
+
+      receiptTotal.textContent = currencyFormat.format(total);
+    }
+
+    function renderOrderCart() {
+      orderLines.replaceChildren();
+      let total = 0;
+      let itemCount = 0;
+
+      if (orderCart.length === 0) {
+        const emptyMessage = document.createElement('p');
+        emptyMessage.className = 'rounded-xl bg-cream px-3 py-4 text-center text-xs text-stone-500';
+        emptyMessage.textContent = 'Belum ada menu ditambahkan.';
+        orderLines.appendChild(emptyMessage);
+      }
+
+      orderCart.forEach((dish, index) => {
+        const toppingsTotal = dish.toppings.reduce((sum, topping) => sum + topping.item.price * topping.quantity, 0);
+        const dishTotal = (dish.item.price + getSpiceSurcharge(dish.spiceLevel)) * dish.quantity;
+        const lineTotal = dishTotal + toppingsTotal;
+        total += lineTotal;
+        itemCount += dish.quantity + dish.toppings.reduce((count, topping) => count + topping.quantity, 0);
+
+        const card = document.createElement('article');
+        card.className = 'rounded-2xl border border-stone-200 p-3 sm:p-4';
+        const heading = document.createElement('div');
+        heading.className = 'flex items-start justify-between gap-3';
+        const titleWrap = document.createElement('div');
+        const portion = document.createElement('p');
+        portion.className = 'text-[10px] font-bold uppercase tracking-wide text-stone-400';
+        portion.textContent = `Porsi ${index + 1}`;
+        const title = document.createElement('h3');
+        title.className = 'mt-0.5 text-sm font-bold';
+        title.textContent = dish.item.name;
+        titleWrap.append(portion, title);
+        const price = document.createElement('span');
+        price.className = 'shrink-0 text-sm font-bold text-brand';
+        price.textContent = currencyFormat.format(lineTotal);
+        heading.append(titleWrap, price);
+        card.appendChild(heading);
+
+        if (dish.item.spicy) {
+          const spicePrice = getSpiceSurcharge(dish.spiceLevel);
+          const levelControl = document.createElement('div');
+          levelControl.className = 'mt-3 flex items-center justify-between gap-2 rounded-xl bg-cream px-3 py-2';
+          const levelName = document.createElement('div');
+          const levelCaption = document.createElement('p');
+          levelCaption.className = 'text-[10px] font-semibold text-stone-500';
+          levelCaption.textContent = 'Level pedas';
+          const levelValue = document.createElement('p');
+          levelValue.className = 'text-xs font-bold text-ink';
+          levelValue.textContent = dish.spiceLevel === 0
+            ? 'Level 0 · Tanpa tambahan'
+            : `Level ${dish.spiceLevel} · +${currencyFormat.format(spicePrice)}`;
+          levelName.append(levelCaption, levelValue);
+          const levelButtons = document.createElement('div');
+          levelButtons.className = 'flex items-center gap-1.5';
+          const lowerLevel = document.createElement('button');
+          lowerLevel.type = 'button';
+          lowerLevel.className = 'h-8 w-8 rounded-lg border border-stone-200 bg-white font-bold text-brand disabled:opacity-40';
+          lowerLevel.textContent = '−';
+          lowerLevel.disabled = dish.spiceLevel === 0;
+          lowerLevel.setAttribute('aria-label', `Kurangi level pedas ${dish.item.name}`);
+          lowerLevel.addEventListener('click', () => {
+            dish.spiceLevel = Math.max(0, dish.spiceLevel - 1);
+            renderOrderCart();
+          });
+          const raiseLevel = document.createElement('button');
+          raiseLevel.type = 'button';
+          raiseLevel.className = 'h-8 w-8 rounded-lg border border-stone-200 bg-white font-bold text-brand disabled:opacity-40';
+          raiseLevel.textContent = '+';
+          raiseLevel.disabled = dish.spiceLevel === 21;
+          raiseLevel.setAttribute('aria-label', `Tambah level pedas ${dish.item.name}`);
+          raiseLevel.addEventListener('click', () => {
+            dish.spiceLevel = Math.min(21, dish.spiceLevel + 1);
+            renderOrderCart();
+          });
+          levelButtons.append(lowerLevel, raiseLevel);
+          levelControl.append(levelName, levelButtons);
+          card.appendChild(levelControl);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'mt-3 flex items-center justify-between gap-3';
+        actions.appendChild(makeQuantityControls(dish.quantity, dish.item.name, () => {
+          if (dish.quantity > 1) dish.quantity -= 1;
+          else orderCart.splice(index, 1);
+          renderOrderCart();
+        }, () => {
+          if (dish.quantity < 99) dish.quantity += 1;
+          renderOrderCart();
+        }));
+        const removeDish = document.createElement('button');
+        removeDish.type = 'button';
+        removeDish.className = 'text-xs font-semibold text-stone-500 underline underline-offset-2 hover:text-brand';
+        removeDish.textContent = 'Hapus';
+        removeDish.setAttribute('aria-label', `Hapus ${dish.item.name}`);
+        removeDish.addEventListener('click', () => {
+          orderCart.splice(index, 1);
+          renderOrderCart();
+        });
+        actions.appendChild(removeDish);
+        card.appendChild(actions);
+
+        if (dish.item.spicy) {
+          const toggleToppings = document.createElement('button');
+          toggleToppings.type = 'button';
+          toggleToppings.className = 'mt-3 w-full rounded-xl border border-brand/20 bg-brand/5 px-3 py-2.5 text-left text-xs font-bold text-brand transition hover:bg-brand/10';
+          toggleToppings.textContent = `${dish.showToppingPicker ? '− Tutup pilihan topping' : '+ Tambah topping'}${dish.toppings.length ? ` · ${dish.toppings.length} jenis dipilih` : ''}`;
+          toggleToppings.setAttribute('aria-expanded', String(dish.showToppingPicker));
+          toggleToppings.setAttribute('aria-label', `${dish.showToppingPicker ? 'Tutup' : 'Buka'} pilihan topping untuk ${dish.item.name}`);
+          toggleToppings.addEventListener('click', () => {
+            dish.showToppingPicker = !dish.showToppingPicker;
+            renderOrderCart();
+          });
+          card.appendChild(toggleToppings);
+
+          if (dish.toppings.length > 0) {
+            const selectedToppings = document.createElement('div');
+            selectedToppings.className = 'mt-2 rounded-xl bg-cream px-3 py-2';
+            dish.toppings.forEach((topping) => {
+              const toppingRow = document.createElement('div');
+              toppingRow.className = 'flex items-center justify-between gap-2 py-1 text-xs';
+              const toppingName = document.createElement('span');
+              toppingName.className = 'text-stone-600';
+              toppingName.textContent = `${topping.item.name.replace('Topping ', '')} × ${topping.quantity}`;
+              const toppingPrice = document.createElement('span');
+              toppingPrice.className = 'font-semibold text-brand';
+              toppingPrice.textContent = currencyFormat.format(topping.item.price * topping.quantity);
+              toppingRow.append(toppingName, toppingPrice);
+              selectedToppings.appendChild(toppingRow);
+            });
+            card.appendChild(selectedToppings);
+          }
+
+          if (dish.showToppingPicker) {
+            const toppingPicker = document.createElement('div');
+            toppingPicker.className = 'mt-2 space-y-1.5 rounded-xl border border-stone-100 p-2';
+            orderMenu.filter((item) => item.category === 'Add Topping').forEach((item) => {
+              const selected = dish.toppings.find((topping) => topping.item.id === item.id);
+              const toppingRow = document.createElement('div');
+              toppingRow.className = 'flex items-center justify-between gap-2 rounded-lg px-2 py-2';
+              const toppingInfo = document.createElement('div');
+              const toppingName = document.createElement('p');
+              toppingName.className = 'text-xs font-semibold';
+              toppingName.textContent = item.name.replace('Topping ', '');
+              const toppingPrice = document.createElement('p');
+              toppingPrice.className = 'mt-0.5 text-[10px] text-stone-500';
+              toppingPrice.textContent = currencyFormat.format(item.price);
+              toppingInfo.append(toppingName, toppingPrice);
+              toppingRow.appendChild(toppingInfo);
+
+              if (selected) {
+                toppingRow.appendChild(makeQuantityControls(selected.quantity, item.name, () => {
+                  if (selected.quantity > 1) selected.quantity -= 1;
+                  else dish.toppings.splice(dish.toppings.indexOf(selected), 1);
+                  renderOrderCart();
+                }, () => {
+                  if (selected.quantity < 99) selected.quantity += 1;
+                  renderOrderCart();
+                }));
+              } else {
+                const addTopping = document.createElement('button');
+                addTopping.type = 'button';
+                addTopping.className = 'rounded-full bg-cream px-3 py-1.5 text-[10px] font-bold text-brand hover:bg-brand/10';
+                addTopping.textContent = 'Tambah';
+                addTopping.setAttribute('aria-label', `Tambah ${item.name} ke ${dish.item.name}`);
+                addTopping.addEventListener('click', () => {
+                  dish.toppings.push({ item, quantity: 1 });
+                  renderOrderCart();
+                });
+                toppingRow.appendChild(addTopping);
+              }
+              toppingPicker.appendChild(toppingRow);
+            });
+            card.appendChild(toppingPicker);
+          }
+        }
+
+        orderLines.appendChild(card);
+      });
+
+      orderTotal.textContent = currencyFormat.format(total);
+      orderDockCount.textContent = String(itemCount);
+      orderDockTotal.textContent = currencyFormat.format(total);
+      orderDock.classList.toggle('hidden', itemCount === 0);
+      renderOrderReceipt();
+    }
+
+    function addMenuSelection(item) {
+      if (!item || item.category === 'Add Topping') return;
+      orderCart.push({
+        id: nextOrderId++,
+        item,
+        quantity: 1,
+        spiceLevel: 0,
+        toppings: [],
+        showToppingPicker: false
+      });
+      renderOrderCart();
+    }
+
+    document.addEventListener('click', (event) => {
+      const addTarget = event.target.closest('[data-add-order]');
+      if (!addTarget) return;
+      const item = orderMenu.find((menuItem) => menuItem.id === addTarget.dataset.addOrder);
+      if (item) addMenuSelection(item);
+    });
+    document.addEventListener('keydown', (event) => {
+      if ((event.key !== 'Enter' && event.key !== ' ') || !event.target.matches('[data-add-order][role="button"]')) return;
+      event.preventDefault();
+      const item = orderMenu.find((menuItem) => menuItem.id === event.target.dataset.addOrder);
+      if (item) addMenuSelection(item);
+    });
+    document.getElementById('clearOrder').addEventListener('click', () => {
+      orderCart.length = 0;
+      nextOrderId = 1;
+      renderOrderCart();
+    });
+    document.getElementById('openOrderReceipt').addEventListener('click', () => {
+      renderOrderReceipt();
+      orderReceiptDialog.showModal();
+    });
+    document.getElementById('closeOrderReceipt').addEventListener('click', () => orderReceiptDialog.close());
+    orderReceiptDialog.addEventListener('click', (event) => {
+      if (event.target === orderReceiptDialog) orderReceiptDialog.close();
+    });
+    renderOrderCart();
+
+    function copyWifi() {
+      const pass = document.getElementById('wifiPass').innerText;
+      const showToast = () => {
+        const toast = document.getElementById('toast');
+        toast.classList.remove('opacity-0');
+        setTimeout(() => toast.classList.add('opacity-0'), 1800);
+      };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(pass).then(showToast).catch(showToast);
+      } else {
+        showToast();
+      }
+    }
+
+  </script>
+</body>
+</html>
